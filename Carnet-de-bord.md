@@ -1,5 +1,23 @@
 # Suivi du projet
 
+## Création de l'environnement conda
+
+Depuis la racine du repo : 
+
+```bash
+conda env create -f environment.yml
+```
+
+Pour l'activer dans un terminal : 
+
+```bash
+conda activate omics-bulk
+```
+
+Pour ensuite activer l'env conda dans visual studio : 
+1. `Ctrl + Shift + X` : installer l'extension  python (by microsoft)
+2. Selectionner l'interpreteyr via `Ctrl + Shift + P`
+
 ## Logique de notre pipeline 
 
 1. Counts
@@ -56,7 +74,7 @@ autre commande possible :
 ```bash
 zcat GSE79668_51_tumors_sharedgenecounts.txt.gz | head -n 30 | csvlook -t | less -S
 ```
-<img width="1450" height="504" alt="image" src="https://github.com/user-attachments/assets/cf5f7c45-a60e-46d8-b978-71df46c8acee" />
+<img width="600" height="200" alt="image" src="https://github.com/user-attachments/assets/cf5f7c45-a60e-46d8-b978-71df46c8acee" />
 
 
 
