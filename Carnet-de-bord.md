@@ -1,0 +1,62 @@
+# Suivi du projet
+
+## Logique de notre pipeline 
+
+1. Counts
+2. QC
+3. DE bulk RNA-seq
+4. Risk score / clustering
+5. Survie
+6. Enrichissement
+
+## Téléchargment des données 
+
+Créer le dossier sur ton disque externe:
+
+```bash
+mkdir -p /mnt/e/GEO/GSE79668
+cd /mnt/e/GEO/GSE79668
+```
+Télécharger les fichiers GEO : 
+
+```bash
+wget -r -nH --cut-dirs=3 -np -R "index.html*" ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE79nnn/GSE79668/
+```
+
+Vue d'ensemble des fichiers téléchargés : 
+
+```bash
+GSE79668/
+├── matrix/
+├── miniml/
+├── soft/
+└── suppl/
+```
+
+* Le fichier `suppl/GSE79668_51_tumors_sharedgenecounts.txt.gz` contient une matrice de comptage RNA-seq bulk RNA-seq déjà alignée et comptéepour 51 tumeurs.
+Les lignes de la matrices representent les gènes, les colonnes les échantillons et les valeurs les comptages brutes. La matrice de comptage est utile pour DESeq2 / PyDESeq2, analyse bulk, enrichissement et le PCA / clustering.
+
+* Le fichier `matrix/GSE79668_series_matrix.txt.gz` contient la  Version GEO-standard de l’expression
+Cette matrice est souvaent log-transformée, normalisée et parfois filtrée. Ce n'est pas idéal pour DESeq2 qui necesite en entrée une matrice de comptage brute. Interessant pour pour exploration rapide, mais pas pour pipeline pro.
+
+* Le fichier `soft/GSE79668_family.soft.gz` contient un fichier texte lisible, avec une description de l’étude
+, des annotations de chaque échantillon (GSM), des infos cliniques (quand disponibles), le design expérimental.
+Ce fichier permet de construire latable metadata pour comprendre les groupes, conditions et éventuellement survie / risk.
+
+* Le fichier `miniml/GSE79668_family.xml.tgz` est identique que soft/ mais structuré en XML, utile pour paser automatiqueent en utilsant GEOparse.
+
+## Exploration rapide au terminal de nos données.
+
+```bash
+zcat GSE79668_51_tumors_sharedgenecounts.txt.gz | column -t | less -S
+```
+
+autre commande possible : 
+
+```bash
+zcat GSE79668_51_tumors_sharedgenecounts.txt.gz | head -n 30 | csvlook -t | less -S
+```
+<img width="1450" height="504" alt="image" src="https://github.com/user-attachments/assets/cf5f7c45-a60e-46d8-b978-71df46c8acee" />
+
+
+
