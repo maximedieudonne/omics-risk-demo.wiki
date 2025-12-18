@@ -112,3 +112,23 @@ zcat GSE79668_51_tumors_sharedgenecounts.txt.gz | head -n 30 | csvlook -t | less
 
 ## Gestion des identifiants clinique (GEO) et rna (T_)
 
+### Spécificité des identifiants propres à l'étude
+
+Les identifiants internes de l'étude sont de la forme `T_07_07_A082a`  dans la matrice count:
+- `T` = Tumor
+- `07_07` = date
+- `A082a` = code interne
+on retrouve les identifiants dans le fichier soft `!Sample_title = T_07_07_A082a`
+
+de plus on retrouve des suffixe de replication `_1`,`_2`,`_3` comme `T_06_09_A196a_2`
+
+Dans le fichier soft 
+Les identifiants ont un suffixe technique comme : `!Sample_title = T_07_07_A082a_SL11228`. Et il n'y a pas de notion de replica ici.
+
+
+### Conversion du fichier soft en meta.tsv
+
+visualisation du tsv dans visual studio à l'aide de l'extension : 
+<img width="200" height="50" alt="image" src="https://github.com/user-attachments/assets/302b46a9-216b-4795-b70d-07331cb66bb4" />
+
+
