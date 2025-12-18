@@ -1,8 +1,6 @@
-# Suivi du projet
+# Gestion de l'environnement et des imports
 
-## Gestion de l'environnement et des imports
-
-### Création de l'environnement conda
+## Création de l'environnement conda
 
 Depuis la racine du repo : 
 
@@ -20,7 +18,7 @@ Pour ensuite activer l'env conda dans visual studio :
 1. `Ctrl + Shift + X` : installer l'extension  python (by microsoft)
 2. Selectionner l'interpreteyr via `Ctrl + Shift + P`
 
-### Gérer les imports relatif
+## Gérer les imports relatif
 
 La structure du dossier `src` est la suivante : 
 ```bash
@@ -45,7 +43,7 @@ Pour éviter l'erreur `ModuleNotFoundError: No module named 'omics_risk'` :
 - lancer dans l'environnement conda : `pip install -e .`
 - autre option : ajouter `- pip: - -e . ` directement dans `environnment.yml` et reinstaller l'environnement conda.
 
-## Logique de notre pipeline 
+# Logique du pipeline 
 
 1. Counts
 2. QC
@@ -54,7 +52,7 @@ Pour éviter l'erreur `ModuleNotFoundError: No module named 'omics_risk'` :
 5. Survie
 6. Enrichissement
 
-## Téléchargment des données 
+# Téléchargment des données 
 
 Monter le disque externe : 
 
@@ -96,6 +94,9 @@ Ce fichier permet de construire latable metadata pour comprendre les groupes, co
 
 * Le fichier `miniml/GSE79668_family.xml.tgz` est identique que soft/ mais structuré en XML, utile pour paser automatiqueent en utilsant GEOparse.
 
+
+# Préparation des données
+
 ## Exploration rapide au terminal de nos données.
 
 ```bash
@@ -109,5 +110,5 @@ zcat GSE79668_51_tumors_sharedgenecounts.txt.gz | head -n 30 | csvlook -t | less
 ```
 <img width="600" height="200" alt="image" src="https://github.com/user-attachments/assets/cf5f7c45-a60e-46d8-b978-71df46c8acee" />
 
-
+## Gestion des identifiants clinique (GEO) et rna (T_)
 
