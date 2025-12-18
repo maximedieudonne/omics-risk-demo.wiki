@@ -1,6 +1,8 @@
 # Suivi du projet
 
-## Création de l'environnement conda
+## Gestion de l'environnement et des imports
+
+### Création de l'environnement conda
 
 Depuis la racine du repo : 
 
@@ -18,6 +20,31 @@ Pour ensuite activer l'env conda dans visual studio :
 1. `Ctrl + Shift + X` : installer l'extension  python (by microsoft)
 2. Selectionner l'interpreteyr via `Ctrl + Shift + P`
 
+### Gérer les imports relatif
+
+La structure du dossier `src` est la suivante : 
+```bash
+repo/
+├── src/
+│   ├── omics_risk/
+│   │   ├── __init__.py
+│   │   └── data/geo.py
+│   └── scripts/
+│       └── step1_geo_explore_and_export.py
+
+```
+dans le fichier `scripts/step1_geo_explore_and_export.py` on les appels relatifs suivants : 
+
+```
+from omics_risk.data.geo import (export_tsv,harmonize_metadata_to_counts,load_counts_matrix)
+```
+
+Pour éviter l'erreur `ModuleNotFoundError: No module named 'omics_risk'` : 
+- ajouter les fichier `__init__.py`
+- ajouter le fichier pyproject.toml
+- lancer dans l'environnement conda : `pip install -e .`
+- autre option : ajouter `- pip: - -e . ` directement dans `environnment.yml` et reinstaller l'environnement conda.
+
 ## Logique de notre pipeline 
 
 1. Counts
@@ -28,6 +55,12 @@ Pour ensuite activer l'env conda dans visual studio :
 6. Enrichissement
 
 ## Téléchargment des données 
+
+Monter le disque externe : 
+
+```bash
+sudo mount -t drvfs E: /mnt/e
+```
 
 Créer le dossier sur ton disque externe:
 
